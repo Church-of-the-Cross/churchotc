@@ -361,6 +361,66 @@ h4 { font-size: 1.1rem; }
   border: 0;
 }
 
+/* Christmas Eve announcement (home) */
+.christmas-eve-section {
+  padding: clamp(48px, 7vw, 88px) var(--gutter);
+  background: var(--bg-alt);
+}
+.christmas-eve-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  color: var(--white);
+  background: linear-gradient(120deg, #28150d, #503019);
+  border: 1px solid var(--accent);
+}
+.christmas-eve-card h2 {
+  margin: 0.5rem 0;
+  color: var(--accent);
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+}
+.christmas-eve-card__eyebrow {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.christmas-eve-card__verse {
+  color: rgba(255,255,255,0.88);
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  font-style: italic;
+}
+.christmas-eve-card__details {
+  padding-left: clamp(24px, 4vw, 48px);
+  border-left: 1px solid rgba(200,169,110,0.6);
+}
+.christmas-eve-card__service {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.christmas-eve-card__time {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.christmas-eve-card address {
+  color: rgba(255,255,255,0.88);
+  line-height: 1.7;
+}
+.christmas-eve-card address a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ----------------------------------------
    FEATURED VIDEO (home)
    ---------------------------------------- */
@@ -730,6 +790,13 @@ h4 { font-size: 1.1rem; }
 
   .give-pillar { flex-direction: column; gap: 10px; }
   .give-pillar-letter { font-size: 3.5rem; width: auto; }
+
+  .christmas-eve-card { grid-template-columns: 1fr; }
+  .christmas-eve-card__details {
+    padding: 24px 0 0;
+    border-top: 1px solid rgba(200,169,110,0.6);
+    border-left: 0;
+  }
 }
 
 @media (max-width: 480px) {
