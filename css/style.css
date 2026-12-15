@@ -55,6 +55,27 @@
   letter-spacing: 0.02em;
 }
 
+.christmas-eve-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  background: #7c1f2c;
+  border-bottom: 4px solid var(--accent);
+  color: var(--white);
+  text-align: center;
+  padding: 18px var(--gutter);
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.christmas-eve-banner strong {
+  color: #f1d899;
+}
+
 /* ----------------------------------------
    RESET / BASE
    ---------------------------------------- */
