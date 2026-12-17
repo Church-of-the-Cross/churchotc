@@ -125,7 +125,9 @@
     </section>
 
     <!-- Christmas Eve service announcement -->
-    <section class="christmas-eve-section" aria-labelledby="christmas-eve-heading">
+    <section class="christmas-eve-section scene scene--night" aria-labelledby="christmas-eve-heading">
+      <div class="scene-snow" aria-hidden="true"></div>
+      <div class="scene-ridge" aria-hidden="true"></div>
       <div class="christmas-eve-card">
         <div class="christmas-eve-card__welcome">
           <p class="christmas-eve-card__eyebrow">Please join us for worship on</p>
@@ -141,6 +143,7 @@
             Evergreen, CO<br>
             <a href="tel:3036744130">303-674-4130</a>
           </address>
+          <a href="christmas.html?src=home" class="btn btn-accent christmas-eve-card__cta">Let us know you're coming</a>
         </div>
       </div>
     </section>
@@ -195,19 +198,22 @@
     </div>
 
     <!-- All Are Welcome CTA -->
-    <section class="cta-section">
+    <section class="cta-section scene scene--dawn">
+      <div class="scene-ridge" aria-hidden="true"></div>
       <h2>All are welcome.</h2>
       <p>There's a lot happening at Church of the Cross. From weekly Bible studies and worship services to youth meet ups, fellowship and service opportunities, there's something for everyone. We hope to see you soon!</p>
       <a href="calendar.html" class="btn btn-primary">See What's On</a>
     </section>
 
     <!-- Share a Story Form -->
+    <section class="story-section">
     <div class="home-form-section">
       <div class="section-header text-center">
         <span class="overline">Community</span>
         <h2>Share Your Story</h2>
         <p>We'd love to hear how God is at work in your life. Stories of faith inspire and encourage the whole community.</p>
       </div>
+      <div class="story-form-panel">
       <form data-form="story"
             data-success="Thank you for sharing your story! We'll be in touch soon."
             action="#">
@@ -232,7 +238,9 @@
         <button type="submit" class="btn btn-primary">Share</button>
         <div class="form-success">Thank you for sharing your story! We'll be in touch soon.</div>
       </form>
+      </div>
     </div>
+    </section>
 
     <!-- Merch Section -->
     <section class="merch-section">
@@ -317,7 +325,7 @@
       </div>
     </div>
     <div class="footer-copyright">
-      <p>© 2021–2024 Church of the Cross</p>
+      <p>© 2021–<span data-current-year>2026</span> Church of the Cross</p>
     </div>
   </footer>
 

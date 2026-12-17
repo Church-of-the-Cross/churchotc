@@ -825,3 +825,210 @@ h4 { font-size: 1.1rem; }
   .site-logo img { height: 52px; }
   .hero--home { height: 70vh; }
 }
+
+/* ----------------------------------------
+   SCENES — night snow, mountain ridges, dawn
+   Decorative backgrounds shared by the home page and the Christmas page.
+   Layers: .scene-snow (falling snow) and .scene-ridge (far peaks + near
+   pines). Content inside a scene needs position: relative; z-index: 2.
+   ---------------------------------------- */
+.scene {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* clips like hidden, but lets sticky content work */
+  isolation: isolate;
+}
+.scene-snow,
+.scene-ridge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Night: deep mountain sky, lighter toward the horizon */
+.scene--night {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(200,169,110,0.16), transparent 70%),
+    linear-gradient(180deg, #0e1620 0%, #182533 55%, #263a4f 100%);
+  color: var(--white);
+}
+
+/* Falling snow: two tiled layers, each slides down exactly one tile */
+.scene-snow { inset: 0; }
+.scene-snow::before,
+.scene-snow::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  will-change: transform;
+}
+.scene-snow::before {
+  top: -260px;
+  background-image:
+    radial-gradient(circle at 4px 236px, rgba(255,255,255,0.713) 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 187.8px 138.2px, rgba(255,255,255,0.8759999999999999) 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 194.3px 140.8px, rgba(255,255,255,0.841) 0 2.1px, transparent 2.9px),
+    radial-gradient(circle at 209.8px 65px, rgba(255,255,255,0.862) 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 179.9px 17.6px, rgba(255,255,255,0.79) 0 2.1px, transparent 2.9px),
+    radial-gradient(circle at 236.4px 207.5px, rgba(255,255,255,0.804) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 236.6px 177.5px, rgba(255,255,255,0.823) 0 2.1px, transparent 2.9px),
+    radial-gradient(circle at 233.8px 232.9px, rgba(255,255,255,0.7509999999999999) 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 215px 87.7px, rgba(255,255,255,0.7390000000000001) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 112px 78.3px, rgba(255,255,255,0.8170000000000001) 0 2.3px, transparent 3.1px),
+    radial-gradient(circle at 187.8px 225.2px, rgba(255,255,255,0.732) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 145.3px 132.2px, rgba(255,255,255,0.708) 0 1.9px, transparent 2.7px);
+  background-size: 260px 260px;
+  animation: scene-snow-near 26s linear infinite;
+}
+.scene-snow::after {
+  top: -170px;
+  background-image:
+    radial-gradient(circle at 151.3px 12.9px, rgba(255,255,255,0.45299999999999996) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 111.6px 153.7px, rgba(255,255,255,0.4) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 69.7px 49.9px, rgba(255,255,255,0.47700000000000004) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 57.9px 90.1px, rgba(255,255,255,0.42) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 150.9px 78.2px, rgba(255,255,255,0.541) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 106.8px 87.6px, rgba(255,255,255,0.557) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 156.2px 68.3px, rgba(255,255,255,0.425) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 99.1px 60.8px, rgba(255,255,255,0.467) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 132.7px 146.2px, rgba(255,255,255,0.596) 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 16.6px 69.9px, rgba(255,255,255,0.373) 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 165.4px 39.6px, rgba(255,255,255,0.39299999999999996) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 78.1px 100.1px, rgba(255,255,255,0.627) 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 147.3px 148.3px, rgba(255,255,255,0.622) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 127.3px 48.6px, rgba(255,255,255,0.424) 0 0.7px, transparent 1.5px),
+    radial-gradient(circle at 16.3px 4.3px, rgba(255,255,255,0.419) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 124.1px 83.3px, rgba(255,255,255,0.42100000000000004) 0 1.1px, transparent 1.9px);
+  background-size: 170px 170px;
+  animation: scene-snow-far 30s linear infinite;
+}
+@keyframes scene-snow-near { to { transform: translateY(260px); } }
+@keyframes scene-snow-far  { to { transform: translateY(170px); } }
+
+/* Ridges: far peaks and near pines drift sideways very slowly */
+.scene-ridge {
+  left: 0; right: 0; bottom: -1px;
+  height: 150px;
+}
+.scene-ridge::before,
+.scene-ridge::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  background-repeat: repeat-x;
+  will-change: transform;
+}
+.scene-ridge::before {
+  width: calc(100% + 1440px);
+  height: 150px;
+  background-size: 1440px 150px;
+  animation: scene-drift-far 240s linear infinite;
+}
+.scene-ridge::after {
+  width: calc(100% + 600px);
+  height: 78px;
+  background-size: 600px 78px;
+  animation: scene-drift-near 120s linear infinite;
+}
+.scene--night .scene-ridge::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%231c2a39' d='M0 160 L0 100 L102.9 30.2 L161.6 105.8 L218.7 43.4 L258.9 106.5 L347.1 66 L388.1 106 L449.4 68.4 L517.7 97.2 L583.7 29.6 L634.1 92.6 L687.3 58 L762.3 98.6 L842.2 19.7 L887.7 106.8 L945.5 53.8 L1030.2 71.5 L1133.2 62.8 L1222.8 108.2 L1318.7 39.8 L1371.1 99.1 L1440 100 L1440 160 Z'/%3E%3C/svg%3E"); }
+.scene--night .scene-ridge::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath fill='%230d151e' d='M0 90 L0 76 Q150 68 300 74 T600 76 L600 90 Z M9.4 48.3 L16 24 L22.6 48.3 Z M5.7 78 L16 37.5 L26.3 78 Z M23.8 57.2 L29 40.2 L34.2 57.2 Z M20.9 78 L29 49.7 L37.1 78 Z M42.9 58.2 L47.5 42.1 L52.1 58.2 Z M40.3 78 L47.5 51 L54.7 78 Z M64.3 58.5 L69 42.6 L73.7 58.5 Z M61.7 78 L69 51.5 L76.3 78 Z M81.5 61.1 L85.2 47.2 L88.8 61.1 Z M79.5 78 L85.2 54.9 L90.9 78 Z M103.5 46.2 L110.9 20.2 L118.4 46.2 Z M99.3 78 L110.9 34.6 L122.6 78 Z M128.4 47.6 L134.8 22.8 L141.1 47.6 Z M124.8 78 L134.8 36.6 L144.7 78 Z M151.2 62.3 L154.7 49.4 L158.3 62.3 Z M149.1 78 L154.7 56.5 L160.3 78 Z M166.2 50.4 L173.2 27.8 L180.2 50.4 Z M162.3 78 L173.2 40.3 L184.1 78 Z M186.7 61.3 L190.4 47.6 L194.1 61.3 Z M184.5 78 L190.4 55.2 L196.2 78 Z M196.4 52.4 L202.2 31.5 L208.1 52.4 Z M193.1 78 L202.2 43.1 L211.3 78 Z M215.3 55.3 L220.8 36.8 L226.2 55.3 Z M212.2 78 L220.8 47.1 L229.3 78 Z M230.5 50.8 L235.9 28.5 L241.4 50.8 Z M227.4 78 L235.9 40.9 L244.4 78 Z M245.1 54.7 L250 35.6 L254.9 54.7 Z M242.4 78 L250 46.2 L257.6 78 Z M267.3 59.4 L271.3 44.1 L275.2 59.4 Z M265.1 78 L271.3 52.6 L277.5 78 Z M287.2 56.8 L291.5 39.4 L295.8 56.8 Z M284.8 78 L291.5 49.1 L298.2 78 Z M306.5 49.4 L313.6 26 L320.8 49.4 Z M302.4 78 L313.6 39 L324.9 78 Z M331.5 52.1 L338.1 30.8 L344.7 52.1 Z M327.8 78 L338.1 42.6 L348.4 78 Z M341.2 50.6 L347.5 28.1 L353.9 50.6 Z M337.6 78 L347.5 40.6 L357.5 78 Z M362.9 48 L368.9 23.5 L374.8 48 Z M359.5 78 L368.9 37.1 L378.2 78 Z M377.2 63.3 L380.2 51.3 L383.2 63.3 Z M375.5 78 L380.2 58 L384.9 78 Z M387.5 64.6 L390.6 53.7 L393.7 64.6 Z M385.7 78 L390.6 59.8 L395.5 78 Z M412.2 61.2 L415.7 47.5 L419.1 61.2 Z M410.3 78 L415.7 55.1 L421.1 78 Z M422.6 52.2 L428.1 31.1 L433.6 52.2 Z M419.6 78 L428.1 42.8 L436.7 78 Z M437.8 46.2 L444.9 20.2 L451.9 46.2 Z M433.8 78 L444.9 34.7 L455.9 78 Z M459.2 50.3 L465.3 27.7 L471.4 50.3 Z M455.8 78 L465.3 40.3 L474.9 78 Z M478.4 63.7 L481.4 51.9 L484.4 63.7 Z M476.7 78 L481.4 58.4 L486.1 78 Z M497.6 46.6 L504.1 20.9 L510.6 46.6 Z M494 78 L504.1 35.2 L514.3 78 Z M524.2 55.3 L528.9 36.7 L533.5 55.3 Z M521.6 78 L528.9 47 L536.1 78 Z M536.4 53.5 L541.4 33.5 L546.5 53.5 Z M533.5 78 L541.4 44.6 L549.4 78 Z M547.5 59.7 L551.8 44.7 L556.1 59.7 Z M545 78 L551.8 53 L558.5 78 Z M564.6 55.8 L570.2 37.7 L575.9 55.8 Z M561.4 78 L570.2 47.7 L579.1 78 Z M576 57.1 L580.5 39.9 L585 57.1 Z M573.4 78 L580.5 49.5 L587.6 78 Z'/%3E%3C/svg%3E"); }
+@keyframes scene-drift-far  { to { transform: translateX(-1440px); } }
+@keyframes scene-drift-near { to { transform: translateX(-600px); } }
+
+/* Dawn: pale morning sky over soft grey-blue peaks */
+.scene--dawn {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 100%, rgba(200,169,110,0.32), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg-alt) 45%, #f2e7d3 100%);
+}
+.scene--dawn .scene-ridge { height: 140px; }
+.scene--dawn .scene-ridge::before {
+  height: 140px;
+  background-size: 1440px 140px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%23e3ddd2' d='M0 160 L0 100 L50.4 39.5 L94.9 79.4 L200.4 58.4 L278.6 87.5 L379.9 68 L459.9 96.5 L544.3 36.1 L604.6 89.9 L684.3 47.5 L760.4 96.6 L848.3 55.9 L932.6 103.8 L1041.9 40.8 L1106.2 108.3 L1214.7 36.6 L1258.7 83.7 L1361.6 54.8 L1400 108.2 L1440 100 L1440 160 Z'/%3E%3C/svg%3E");
+}
+.scene--dawn .scene-ridge::after {
+  width: calc(100% + 1100px);
+  height: 96px;
+  background-size: 1100px 96px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 140' preserveAspectRatio='none'%3E%3Cpath fill='%23d3d9de' d='M0 140 L0 96 L97.2 28.8 L149.1 101.9 L205.4 65.6 L285.4 95.4 L378.1 45.9 L440.2 104.9 L524 63.4 L577.6 97.5 L653.6 38.5 L703 93.6 L766.9 64.7 L848 83.5 L938.9 63.6 L984.7 82.3 L1100 96 L1100 140 Z'/%3E%3C/svg%3E");
+  animation-name: scene-drift-dawn;
+  animation-duration: 170s;
+}
+@keyframes scene-drift-dawn { to { transform: translateX(-1100px); } }
+
+@media (max-width: 768px) {
+  .scene-ridge { height: 110px; }
+  .scene-ridge::before { height: 110px; background-size: 1056px 110px; width: calc(100% + 1056px); animation-name: scene-drift-far-sm; }
+  .scene-ridge::after  { height: 60px;  background-size: 462px 60px;  width: calc(100% + 462px);  animation-name: scene-drift-near-sm; }
+  .scene--dawn .scene-ridge { height: 100px; }
+  .scene--dawn .scene-ridge::before { height: 100px; background-size: 1029px 100px; width: calc(100% + 1029px); animation-name: scene-drift-dawn-far-sm; }
+  .scene--dawn .scene-ridge::after  { height: 70px;  background-size: 802px 70px;  width: calc(100% + 802px);  animation-name: scene-drift-dawn-sm; }
+}
+@keyframes scene-drift-far-sm       { to { transform: translateX(-1056px); } }
+@keyframes scene-drift-near-sm      { to { transform: translateX(-462px); } }
+@keyframes scene-drift-dawn-far-sm  { to { transform: translateX(-1029px); } }
+@keyframes scene-drift-dawn-sm      { to { transform: translateX(-802px); } }
+
+/* Visitors who ask for less motion get the same scene, standing still */
+@media (prefers-reduced-motion: reduce) {
+  .scene-snow::before, .scene-snow::after,
+  .scene-ridge::before, .scene-ridge::after { animation: none; }
+}
+
+/* ----------------------------------------
+   HOME SECTION BACKGROUNDS
+   ---------------------------------------- */
+/* Christmas Eve card sits in the night scene like a lit window */
+.christmas-eve-section.scene--night {
+  padding-bottom: clamp(120px, 14vw, 170px);
+}
+.christmas-eve-section .christmas-eve-card {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 0 6px rgba(200,169,110,0.08), 0 30px 80px rgba(0,0,0,0.45);
+}
+.christmas-eve-card__cta {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+/* Featured video: white, with warm light behind the player */
+.featured-video-section {
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.featured-video-section::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 58%;
+  width: min(1100px, 120vw);
+  height: 70%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(200,169,110,0.28), rgba(200,169,110,0.08) 60%, transparent);
+  pointer-events: none;
+}
+.featured-video-inner { position: relative; }
+.featured-video-section .video-embed { box-shadow: 0 24px 60px rgba(43,58,74,0.22); }
+
+/* "All are welcome": morning over the mountains */
+.cta-section.scene--dawn {
+  padding-bottom: clamp(150px, 17vw, 200px);
+}
+.cta-section.scene--dawn > :not(.scene-ridge) { position: relative; z-index: 2; }
+
+/* Share Your Story: navy, with the form on a white panel */
+.story-section {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(200,169,110,0.2), transparent 70%),
+    var(--primary);
+}
+.story-section .section-header h2 { color: var(--white); }
+.story-section .section-header p  { color: rgba(255,255,255,0.78); }
+.story-section .story-form-panel {
+  background: var(--white);
+  padding: clamp(24px, 4vw, 44px);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+}
