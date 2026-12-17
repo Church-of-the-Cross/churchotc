@@ -92,6 +92,40 @@ document.querySelectorAll('form[data-form]').forEach(function (form) {
 });
 
 /* ----------------------------------------
+   FOOTER YEAR
+   Shows the current year in Evergreen (Mountain time) and flips it at
+   midnight on January 1, even for a page that is left open. The year typed
+   in the HTML is only a fallback for browsers without JavaScript.
+   ---------------------------------------- */
+(function () {
+  var els = document.querySelectorAll('[data-current-year]');
+  if (!els.length) return;
+
+  function churchYear() {
+    try {
+      return parseInt(new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Denver', year: 'numeric'
+      }).format(new Date()), 10);
+    } catch (e) {
+      return new Date().getFullYear();
+    }
+  }
+
+  function update() {
+    var year = churchYear();
+    for (var i = 0; i < els.length; i++) els[i].textContent = year;
+
+    // Midnight on Jan 1 in Evergreen is 07:00 UTC (Mountain Standard Time).
+    var nextNewYear = Date.UTC(year + 1, 0, 1, 7, 0, 0);
+    var wait = nextNewYear - Date.now() + 1000;
+    // setTimeout can only wait about 24 days, so only arm it when close.
+    if (wait > 0 && wait < 2147483647) setTimeout(update, wait);
+  }
+
+  update();
+}());
+
+/* ----------------------------------------
    ACTIVE NAV LINK HIGHLIGHTING
    ---------------------------------------- */
 (function () {
