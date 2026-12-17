@@ -83,10 +83,17 @@
     button.disabled = true;
     button.textContent = 'Sending…';
 
+    // A healthy send takes a second or two. If the email service is slow,
+    // say so, and give up after 25 seconds so nobody waits on a frozen button.
+    var controller = window.AbortController ? new AbortController() : null;
+    var slowTimer = setTimeout(function () { button.textContent = 'Still sending…'; }, 6000);
+    var giveUpTimer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: controller ? controller.signal : undefined
     })
       .then(function (res) {
         return res.json().then(function (body) {
@@ -95,14 +102,38 @@
           }
         });
       })
-      .then(function () { showThanks(data); })
+      .then(function () {
+        clearTimeout(slowTimer);
+        clearTimeout(giveUpTimer);
+        showThanks(data);
+      })
       .catch(function (err) {
+        clearTimeout(slowTimer);
+        clearTimeout(giveUpTimer);
         if (window.console) console.error('Christmas form not sent:', err);
         button.disabled = false;
-        button.textContent = label;
+        button.textContent = 'Try again';
+        // Offer the same answers as a ready-to-send email, so no reply is lost
+        fallbackLink.href = mailtoFor(data);
         errorEl.hidden = false;
+        var fine = form.querySelector('.xmas-fine');
+        if (fine) fine.hidden = true;
       });
   });
+
+  var fallbackLink = errorEl.querySelector('[data-email-fallback]');
+  var FIELD_LABELS = { name: 'Name', email: 'Email', phone: 'Phone' };
+
+  function mailtoFor(data) {
+    var lines = [];
+    Object.keys(data).forEach(function (key) {
+      if (key.charAt(0) === '_') return;
+      lines.push((FIELD_LABELS[key] || key) + ': ' + data[key]);
+    });
+    return 'mailto:' + OFFICE_EMAIL +
+      '?subject=' + encodeURIComponent(data._subject) +
+      '&body=' + encodeURIComponent(lines.join('\n'));
+  }
 
   function showThanks(data) {
     var first = (data.name || '').split(/\s+/)[0];
