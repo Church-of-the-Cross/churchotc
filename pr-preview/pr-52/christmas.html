@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Eve at Church of the Cross | Evergreen, CO</title>
+  <meta name="description" content="Join Church of the Cross in Evergreen, CO for a Christmas Eve candlelight and communion service on Thursday, December 24 at 4:00 PM. Let us know you're coming.">
+  <link rel="canonical" href="https://www.churchotc.com/christmas">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.churchotc.com/christmas">
+  <meta property="og:title" content="Christmas Eve at Church of the Cross">
+  <meta property="og:description" content="Candlelight and communion service, Thursday, December 24 at 4:00 PM. 28253 Meadow Drive, Evergreen, CO.">
+  <meta property="og:image" content="https://www.churchotc.com/images/snowy-mountains.webp">
+  <meta name="theme-color" content="#0e1620">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <style>
+    /* ---------- Christmas Eve page ---------- */
+    .xmas-hero {
+      padding: clamp(36px, 6vw, 84px) var(--gutter) clamp(130px, 14vw, 180px);
+    }
+    .xmas-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+      gap: clamp(32px, 5vw, 80px);
+      align-items: start;
+    }
+    .xmas-hero-copy {
+      padding-top: clamp(0px, 3vw, 48px);
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+    }
+    .xmas-invite {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      color: #f1d899;
+    }
+    .xmas-hero h1 {
+      color: #f7efe0;
+      margin-bottom: 1.5rem;
+      line-height: 1;
+    }
+    .xmas-hero h1 .xmas-h1-main {
+      display: block;
+      font-size: clamp(3.1rem, 8.5vw, 6.2rem);
+      letter-spacing: -0.01em;
+    }
+    .xmas-hero h1 .xmas-h1-sub {
+      display: block;
+      margin-top: 0.55rem;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(247,239,224,0.86);
+    }
+    .xmas-lede {
+      max-width: 30em;
+      font-size: 1.12rem;
+      color: rgba(255,255,255,0.86);
+    }
+    .xmas-when {
+      margin: 1.75rem 0 0;
+      display: grid;
+      gap: 14px;
+      max-width: 30em;
+    }
+    .xmas-when div {
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+    }
+    .xmas-when dt {
+      font-size: 0.88rem;
+      color: #f1d899;
+    }
+    .xmas-when dd {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+    }
+    .xmas-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+      margin-top: 2rem;
+    }
+    .xmas-textlink {
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(200,169,110,0.8);
+      text-underline-offset: 0.25em;
+      text-decoration-thickness: 2px;
+    }
+    .xmas-textlink:hover { color: #f1d899; }
+    .xmas-reply-jump { display: none; }
+    .xmas-ended {
+      margin-top: 1.5rem;
+      padding: 14px 18px;
+      max-width: 30em;
+      background: rgba(255,255,255,0.08);
+      border-left: 3px solid var(--accent);
+      color: var(--white);
+    }
+
+    /* Reply card */
+    .xmas-card {
+      background: var(--white);
+      color: var(--text);
+      border-top: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: clamp(22px, 3.4vw, 36px);
+      box-shadow: 0 0 0 6px rgba(200,169,110,0.08), 0 30px 80px rgba(0,0,0,0.45);
+      scroll-margin-top: calc(var(--header-height) + 16px);
+    }
+    .xmas-card h2 {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      margin-bottom: 0.35rem;
+    }
+    .xmas-card-intro {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .xmas-q {
+      border: 0;
+      margin: 0 0 24px;
+      padding: 0;
+      min-width: 0;
+    }
+    .xmas-q legend,
+    .xmas-form .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      padding: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--primary);
+    }
+    .xmas-hint {
+      margin-left: 0.3em;
+      font-weight: 400;
+      font-size: 0.86rem;
+      color: var(--text-light);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip { position: relative; }
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .chip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--white);
+      font-size: 0.93rem;
+      line-height: 1.25;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), color var(--transition);
+      user-select: none;
+    }
+    .chip span:hover { border-color: var(--accent); }
+    .chip input[type="checkbox"] + span::before {
+      content: '+';
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .chip input:checked + span {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+    .chip input:checked + span::before {
+      content: '\2713';
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .chip input:focus-visible + span {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .xmas-group { margin-top: 14px; }
+    .xmas-group[hidden] { display: none; }
+    .xmas-group label {
+      display: inline-block;
+      margin-right: 10px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+    .xmas-form .form-group { margin-bottom: 16px; }
+    .xmas-form input[type="text"],
+    .xmas-form input[type="email"],
+    .xmas-form input[type="tel"],
+    .xmas-form textarea,
+    .xmas-form select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .xmas-form select {
+      width: auto;
+      min-width: 7.5em;
+      padding-right: 36px;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--primary) 50%), linear-gradient(135deg, var(--primary) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .xmas-form input:focus,
+    .xmas-form textarea:focus,
+    .xmas-form select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(200,169,110,0.45);
+    }
+    .xmas-form textarea { min-height: 96px; resize: vertical; }
+    .xmas-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 14px;
+    }
+    .xmas-fields .form-group:first-child { grid-column: 1 / -1; }
+    .xmas-submit {
+      width: 100%;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      padding: 16px 24px;
+    }
+    .xmas-submit:disabled { opacity: 0.6; cursor: progress; }
+    .xmas-fine {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-align: center;
+    }
+    .xmas-error {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fbeaea;
+      border-left: 3px solid #7c1f2c;
+      color: #5c1620;
+      font-size: 0.93rem;
+    }
+    .xmas-hp { position: absolute; left: -9999px; }
+    .xmas-thanks:focus { outline: none; }
+    .xmas-thanks h2 { margin-bottom: 0.75rem; }
+    .xmas-thanks p { color: var(--text); }
+    .xmas-thanks .xmas-actions { margin-top: 1.5rem; }
+    .xmas-thanks .xmas-textlink { color: var(--primary); }
+
+    /* After the service, hide the Christmas Eve-only parts */
+    .is-after-service [data-christmas-only] { display: none !important; }
+
+    /* What to expect */
+    .xmas-expect {
+      background: var(--bg-alt);
+      padding: clamp(56px, 8vw, 100px) var(--gutter);
+    }
+    .xmas-expect-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(40px, 6vw, 96px);
+    }
+    .xmas-expect h2 { margin-bottom: 1.25rem; }
+    .xmas-sundays {
+      padding-left: clamp(0px, 4vw, 48px);
+      border-left: 1px solid var(--border);
+    }
+    .xmas-sundays .worship-list { margin-bottom: 1.75rem; }
+
+    @media (max-width: 900px) {
+      .xmas-hero-inner { grid-template-columns: 1fr; }
+      .xmas-hero-copy { padding-top: 0; position: static; }
+      .xmas-reply-jump { display: inline-block; }
+      .xmas-expect-inner { grid-template-columns: 1fr; }
+      .xmas-sundays { padding: 40px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+    }
+    @media (max-width: 480px) {
+      .xmas-fields { grid-template-columns: 1fr; }
+      .xmas-lede { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="images/logo.webp"
+             alt="Church of the Cross" width="140" height="70">
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link" aria-haspopup="true">Who We Are</a>
+            <ul class="dropdown">
+              <li><a href="about.html">About</a></li>
+              <li><a href="events.html">Events</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link" aria-haspopup="true">Ministries</a>
+            <ul class="dropdown">
+              <li><a href="outreach.html">Outreach</a></li>
+              <li><a href="growth.html">Growth</a></li>
+              <li><a href="youth.html">Youth</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link" aria-haspopup="true">Plan A Visit</a>
+            <ul class="dropdown">
+              <li><a href="worship.html">Worship</a></li>
+              <li><a href="calendar.html">Calendar</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="give.html" class="nav-link">Give</a>
+          </li>
+          <li class="nav-item">
+            <a href="weekly-happenings.html" class="nav-link">Weekly Happenings</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-social">
+        <a href="https://www.youtube.com/channel/UCgapPZ-cvSYc31N0Y9PE3ow" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/Evergreenchurchofthecross" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="xmas-hero scene scene--night" aria-labelledby="xmas-title">
+      <div class="scene-snow" aria-hidden="true"></div>
+      <div class="scene-ridge" aria-hidden="true"></div>
+
+      <div class="xmas-hero-inner">
+        <div class="xmas-hero-copy">
+          <p class="xmas-invite">You're invited</p>
+          <h1 id="xmas-title">
+            <span class="xmas-h1-main">Christmas Eve</span>
+            <span class="xmas-h1-sub">at Church of the Cross</span>
+          </h1>
+          <p class="xmas-lede">Celebrate the birth of Jesus with us at a candlelight and communion service. Bring the whole family.</p>
+
+          <dl class="xmas-when">
+            <div>
+              <dt>When</dt>
+              <dd>Thursday, December 24 at 4:00 PM</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>28253 Meadow Drive, Evergreen, CO</dd>
+            </div>
+          </dl>
+
+          <p class="xmas-ended" data-after-service hidden>Our Christmas Eve service has passed, and you're still welcome. Join us any Sunday at 9:30 AM.</p>
+
+          <div class="xmas-actions">
+            <a href="#reply" class="btn btn-accent xmas-reply-jump" data-christmas-only>Let us know you're coming</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=28253+Meadow+Drive%2C+Evergreen%2C+CO+80439" class="xmas-textlink" target="_blank" rel="noopener">Get directions</a>
+            <a href="christmas-eve.ics" class="xmas-textlink" data-add-calendar data-christmas-only>Add to calendar</a>
+          </div>
+        </div>
+
+        <div class="xmas-card" id="reply">
+          <div class="xmas-form-wrap">
+            <h2 data-after-text="We'd love to meet you">Will we see you there?</h2>
+            <p class="xmas-card-intro">It takes less than a minute. Only your name and email are required.</p>
+
+            <form id="christmas-form" class="xmas-form" action="https://formsubmit.co/office@churchotc.com" method="POST">
+              <input type="hidden" name="_subject" value="Christmas Eve reply from the website">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_next" value="https://www.churchotc.com/christmas?sent=1">
+              <input type="hidden" name="Found this page by" value="Website">
+              <input type="text" name="_honey" class="xmas-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <fieldset class="xmas-q" data-christmas-only>
+                <legend>Are you planning to come Christmas Eve?</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="Coming Christmas Eve" value="Yes, we'll be there"><span>Yes, we'll be there</span></label>
+                  <label class="chip"><input type="radio" name="Coming Christmas Eve" value="Hoping to"><span>Hoping to</span></label>
+                  <label class="chip"><input type="radio" name="Coming Christmas Eve" value="Not this time"><span>Not this time</span></label>
+                </div>
+                <div class="xmas-group" hidden>
+                  <label for="xf-group">How many in your group?</label>
+                  <select id="xf-group" name="Group size">
+                    <option value="">Choose</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7 or more</option>
+                  </select>
+                </div>
+              </fieldset>
+
+              <fieldset class="xmas-q">
+                <legend>Which sounds most like you?</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="Sounds most like them" value="New to church"><span>New to church</span></label>
+                  <label class="chip"><input type="radio" name="Sounds most like them" value="It's been a while"><span>It's been a while</span></label>
+                  <label class="chip"><input type="radio" name="Sounds most like them" value="Looking for a church home"><span>Looking for a church home</span></label>
+                  <label class="chip"><input type="radio" name="Sounds most like them" value="In town for the holidays"><span>In town for the holidays</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="xmas-q">
+                <legend>I'd like to <span class="xmas-hint">(pick any)</span></legend>
+                <div class="chips">
+                  <label class="chip"><input type="checkbox" name="Would like to" value="Meet Pastor Tyler"><span>Meet Pastor Tyler</span></label>
+                  <label class="chip"><input type="checkbox" name="Would like to" value="Hear about kids and youth programs"><span>Hear about kids and youth programs</span></label>
+                  <label class="chip"><input type="checkbox" name="Would like to" value="Join a Bible study"><span>Join a Bible study</span></label>
+                  <label class="chip"><input type="checkbox" name="Would like to" value="Learn about baptism"><span>Learn about baptism</span></label>
+                  <label class="chip"><input type="checkbox" name="Would like to" value="Find ways to help or serve"><span>Find ways to help or serve</span></label>
+                  <label class="chip"><input type="checkbox" name="Would like to" value="Get the weekly news email"><span>Get the weekly news email</span></label>
+                </div>
+              </fieldset>
+
+              <div class="xmas-fields">
+                <div class="form-group">
+                  <label for="xf-name">Name</label>
+                  <input type="text" id="xf-name" name="name" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                  <label for="xf-email">Email</label>
+                  <input type="email" id="xf-email" name="email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="xf-phone">Phone <span class="xmas-hint">(optional)</span></label>
+                  <input type="tel" id="xf-phone" name="phone" autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="xf-note">Anything we can pray for, or a question? <span class="xmas-hint">(optional)</span></label>
+                <textarea id="xf-note" name="Prayer request or question" rows="3"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary xmas-submit">Send my reply</button>
+              <p class="xmas-error" role="alert" hidden>Your reply didn't go through. Check your connection and try again, or call the church office at <a href="tel:3036744130">303-674-4130</a>.</p>
+              <p class="xmas-fine">Your reply goes straight to the church office.</p>
+            </form>
+          </div>
+
+          <div class="xmas-thanks" tabindex="-1" hidden>
+            <h2>Thank you<span data-first-name></span>!</h2>
+            <p>Your reply is on its way to the church office.</p>
+            <p data-thanks-coming hidden>We'll see you Thursday, December 24 at 4:00 PM.</p>
+            <div class="xmas-actions">
+              <a href="christmas-eve.ics" class="btn btn-primary" data-add-calendar data-christmas-only>Add to calendar</a>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=28253+Meadow+Drive%2C+Evergreen%2C+CO+80439" class="xmas-textlink" target="_blank" rel="noopener">Get directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="xmas-expect">
+      <div class="xmas-expect-inner">
+        <div>
+          <h2>What to expect</h2>
+          <ul class="worship-list">
+            <li>Come as you are. Dress is casual to business casual.</li>
+            <li>Parking is free, with plenty of room on site.</li>
+            <li>Communion is open to all baptized believers.</li>
+            <li>Questions before you come? Call the church office at&nbsp;<a href="tel:3036744130">303-674-4130</a>.</li>
+          </ul>
+        </div>
+        <div class="xmas-sundays">
+          <h2>Join us on Sundays</h2>
+          <ul class="worship-list">
+            <li>8:30 AM, Adult Bible Study</li>
+            <li>9:30 AM, Worship service</li>
+            <li>9:30 AM, Sunday School</li>
+            <li>Snacks and refreshments after the service</li>
+          </ul>
+          <a href="worship.html" class="btn btn-outline">Plan a Sunday visit</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-section">
+        <h3>Join Us</h3>
+        <p>Worship: Sundays at 9:30 a.m.</p>
+        <address>
+          28253 Meadow Drive<br>
+          Evergreen, CO 80439
+        </address>
+        <p style="margin-top:10px;"><a href="tel:3036744130">303-674-4130</a></p>
+        <p><a href="mailto:office@churchotc.com">office@churchotc.com</a></p>
+      </div>
+      <div class="footer-section">
+        <h3>Stay in Touch</h3>
+        <p>Get to know Church of the Cross through our newsletters, devotionals, and other inspiring content. Or come meet us at one of our upcoming services, Bible studies, or meet ups.</p>
+        <a href="https://lp.constantcontactpages.com/sl/gdDAxyG/hello" class="btn btn-outline-white" target="_blank" rel="noopener">Sign Up</a>
+        <div class="footer-social">
+          <a href="calendar.html" aria-label="Calendar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2a1 1 0 0 1 1 1v1h6V3a1 1 0 1 1 2 0v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1zm-3 8v10h14V10H5z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCgapPZ-cvSYc31N0Y9PE3ow" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/Evergreenchurchofthecross" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <p>© 2021–<span data-current-year>2026</span> Church of the Cross</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/christmas.js"></script>
+</body>
+</html>
