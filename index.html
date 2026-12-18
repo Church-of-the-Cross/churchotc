@@ -214,9 +214,12 @@
         <p>We'd love to hear how God is at work in your life. Stories of faith inspire and encourage the whole community.</p>
       </div>
       <div class="story-form-panel">
-      <form data-form="story"
-            data-success="Thank you for sharing your story! We'll be in touch soon."
-            action="#">
+      <form data-form="story" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
+        <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
+        <input type="hidden" name="subject" value="Story from the website">
+        <input type="hidden" name="from_name" value="Church of the Cross website">
+        <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="grid-2">
           <div class="form-group">
             <label for="story-name">Name <span style="color:var(--accent)">*</span></label>
@@ -229,11 +232,11 @@
         </div>
         <div class="form-group">
           <label for="story-subject">Subject <span style="color:var(--accent)">*</span></label>
-          <input type="text" id="story-subject" name="subject" required>
+          <input type="text" id="story-subject" name="Topic" required>
         </div>
         <div class="form-group">
           <label for="story-text">Your Story <span style="color:var(--accent)">*</span></label>
-          <textarea id="story-text" name="story" required style="min-height:200px;"></textarea>
+          <textarea id="story-text" name="Story" required style="min-height:200px;"></textarea>
         </div>
         <button type="submit" class="btn btn-primary">Share</button>
         <div class="form-success">Thank you for sharing your story! We'll be in touch soon.</div>
