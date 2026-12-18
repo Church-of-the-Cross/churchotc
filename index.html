@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218b">
+  <link rel="stylesheet" href="css/style.css?v=20261218c">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <style>
     /* Page-specific */
@@ -200,58 +200,54 @@
       <a href="calendar.html" class="btn btn-primary">See What's On</a>
     </section>
 
-    <!-- Share a Story Form -->
-    <section class="ask ask--story section--full" id="share-your-story">
+    <!-- Say Hello Form -->
+    <section class="ask ask--home section--full" id="say-hello">
       <div class="ask-inner">
         <div class="ask-side">
-          <span class="overline">Share Your Story</span>
-          <h2>Your story could be what someone else needs to hear.</h2>
-          <p>We'd love to hear how God is at work in your life. A few sentences is plenty, and you decide whether we share it.</p>
-          <div class="ask-photo"><img src="images/cross-flowers.webp" alt="A wooden cross covered in fresh flowers" loading="lazy"></div>
+          <span class="overline">Get in Touch</span>
+          <h2>Not sure where to start? Say hello.</h2>
+          <p>Ask a question, plan your first visit, or find out how to get involved. The church office will get back to you.</p>
+          <div class="ask-photo"><img src="images/decorative-frame.webp" alt="Church of the Cross from above, surrounded by pine trees in Evergreen" loading="lazy"></div>
         </div>
         <div class="ask-card">
-          <form data-form="story" action="https://api.web3forms.com/submit" method="POST">
+          <form data-form="hello" action="https://api.web3forms.com/submit" method="POST">
             <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
             <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
-            <input type="hidden" name="subject" value="Story from the website">
+            <input type="hidden" name="subject" value="Message from the website">
             <input type="hidden" name="from_name" value="Church of the Cross website">
             <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
             <fieldset class="ask-q">
-              <legend>What's your story about?</legend>
+              <legend>What's on your mind?</legend>
               <div class="chips">
-                <label class="chip"><input type="radio" name="About" value="How I came to faith" data-ask="What was going on in your life, and what changed?"><span>How I came to faith</span></label>
-                <label class="chip"><input type="radio" name="About" value="An answered prayer" data-ask="What were you praying for, and how was it answered?"><span>An answered prayer</span></label>
-                <label class="chip"><input type="radio" name="About" value="A hard season" data-ask="What were you facing, and what helped you through it?"><span>A hard season</span></label>
-                <label class="chip"><input type="radio" name="About" value="Life at this church" data-ask="What has being part of this church meant to you?"><span>Life at this church</span></label>
-                <label class="chip"><input type="radio" name="About" value="Something else" data-ask="Start wherever you like."><span>Something else</span></label>
+                <label class="chip"><input type="radio" name="About" value="Planning a visit" data-ask="When are you thinking of coming, and is anyone coming with you?"><span>Planning a visit</span></label>
+                <label class="chip"><input type="radio" name="About" value="Kids and youth" data-ask="How old are your kids, and what would you like to know?"><span>Kids and youth</span></label>
+                <label class="chip"><input type="radio" name="About" value="Bible study" data-ask="What would you like to know about our Bible studies?"><span>Bible study</span></label>
+                <label class="chip"><input type="radio" name="About" value="Volunteering" data-ask="How would you like to help?"><span>Volunteering</span></label>
+                <label class="chip"><input type="radio" name="About" value="Prayer" data-ask="What can we pray about? We'll hold it in confidence."><span>Prayer</span></label>
+                <label class="chip"><input type="radio" name="About" value="Something else" data-ask="Ask us anything."><span>Something else</span></label>
               </div>
             </fieldset>
             <div class="form-group">
-              <label for="story-text">Your story</label>
-              <p class="ask-hint" id="story-hint" data-prompt aria-live="polite">Start wherever you like. What happened, and what changed?</p>
-              <textarea id="story-text" name="Story" rows="7" aria-describedby="story-hint" required></textarea>
+              <label for="hello-text">Your message</label>
+              <p class="ask-hint" id="hello-hint" data-prompt aria-live="polite">Ask us anything, or tell us a little about yourself.</p>
+              <textarea id="hello-text" name="Message" rows="5" aria-describedby="hello-hint" required></textarea>
             </div>
-            <fieldset class="ask-q">
-              <legend>May we share it with others?</legend>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="OK to share" value="Ask me first" checked><span>Ask me first</span></label>
-                <label class="chip"><input type="radio" name="OK to share" value="Yes, with my name"><span>Yes, with my name</span></label>
-                <label class="chip"><input type="radio" name="OK to share" value="Yes, without my name"><span>Yes, without my name</span></label>
-                <label class="chip"><input type="radio" name="OK to share" value="No, keep it private"><span>No, keep it private</span></label>
-              </div>
-            </fieldset>
+            <div class="form-group">
+              <label for="hello-name">Name</label>
+              <input type="text" id="hello-name" name="name" autocomplete="name" required>
+            </div>
             <div class="ask-row">
               <div class="form-group">
-                <label for="story-name">Name</label>
-                <input type="text" id="story-name" name="name" autocomplete="name" required>
+                <label for="hello-email">Email</label>
+                <input type="email" id="hello-email" name="email" autocomplete="email" required>
               </div>
               <div class="form-group">
-                <label for="story-email">Email</label>
-                <input type="email" id="story-email" name="email" autocomplete="email" required>
+                <label for="hello-phone">Phone <span class="ask-note">(optional)</span></label>
+                <input type="tel" id="hello-phone" name="phone" autocomplete="tel">
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Share my story</button>
-            <p class="ask-fine">Your story goes to the church office.</p>
+            <button type="submit" class="btn btn-primary">Send my message</button>
+            <p class="ask-fine">Prefer to talk? Call <a href="tel:3036744130">303-674-4130</a>.</p>
           </form>
           <div class="ask-thanks" role="status" tabindex="-1" hidden>
             <h3>Thank you<span data-first-name></span>.</h3>
@@ -348,6 +344,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261218b"></script>
+  <script src="js/main.js?v=20261218c"></script>
 </body>
 </html>
