@@ -406,12 +406,13 @@ h4 { font-size: 1.1rem; }
   pointer-events: none;
   border: 0;
 }
-/* Size the video from the banner itself, so it fills any height at 16:9 */
+/* Size the video from the banner itself, so it fills any height at 16:9.
+   The extra 4px hides rounding gaps at the edges. */
 @supports (width: 1cqh) {
   .hero-video-bg { container-type: size; }
   .hero-video-bg iframe {
-    width: max(100cqw, 177.78cqh);
-    height: max(100cqh, 56.25cqw);
+    width: calc(max(100cqw, 177.78cqh) + 4px);
+    height: calc(max(100cqh, 56.25cqw) + 4px);
     min-width: 0;
     min-height: 0;
   }
