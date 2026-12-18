@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261218b">
   <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
 <body>
@@ -169,39 +169,96 @@
     </section>
 
     <!-- Contact Form -->
-    <section class="section" id="contact-form">
-      <div style="max-width: 680px; margin: 0 auto;">
-        <div class="section-header text-center">
-          <span class="overline">Get in Touch</span>
-          <h2>Tell Us About Your Event</h2>
+    <section class="ask section--full" id="contact-form">
+      <div class="ask-inner ask-inner--joined">
+        <div class="ask-panel">
+          <img src="images/foyer.webp" alt="The foyer at Church of the Cross, with high wood ceilings and tall windows" loading="lazy">
+          <div class="ask-facts">
+            <h3>Room for 3 to 100 guests, 30 minutes west of Denver</h3>
+            <ul>
+              <li>Sanctuary with a grand piano</li>
+              <li>Reception area with dining space</li>
+              <li>Commercial kitchen</li>
+              <li>On-site parking with accessible spots</li>
+            </ul>
+          </div>
         </div>
-        <form data-form="events" action="https://api.web3forms.com/submit" method="POST">
-          <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
-          <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
-          <input type="hidden" name="subject" value="Event inquiry from the website">
-          <input type="hidden" name="from_name" value="Church of the Cross website">
-          <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="grid-2">
+        <div class="ask-card">
+          <form data-form="events" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
+            <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
+            <input type="hidden" name="subject" value="Event inquiry from the website">
+            <input type="hidden" name="from_name" value="Church of the Cross website">
+            <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <h2>Find out if your date is open</h2>
+            <p>Tell us what you're planning and our staff will get back to you about availability.</p>
             <div class="form-group">
-              <label for="ev-name">Name <span style="color:var(--accent)">*</span></label>
-              <input type="text" id="ev-name" name="name" required>
+              <label for="ev-type">What are you planning?</label>
+              <select id="ev-type" name="Type of event" required>
+                  <option value="">Choose one</option>
+                  <option>Wedding or vow renewal</option>
+                  <option>Baptism or baby shower</option>
+                  <option>Reunion or family gathering</option>
+                  <option>Graduation celebration</option>
+                  <option>Celebration of life or memorial service</option>
+                  <option>Birthday or retirement celebration</option>
+                  <option>Fundraiser or nonprofit event</option>
+                  <option>Meeting or small gathering</option>
+                  <option>Something else</option>
+              </select>
+            </div>
+            <div class="ask-row">
+              <div class="form-group">
+                <label for="ev-date">Preferred date <span class="ask-note">(if you have one)</span></label>
+                <input type="date" id="ev-date" name="Date" aria-describedby="ev-day">
+              </div>
+              <div class="form-group">
+                <label for="ev-guests">How many guests?</label>
+                <select id="ev-guests" name="Guests">
+                  <option value="">Not sure yet</option>
+                  <option>Up to 25</option>
+                  <option>26 to 50</option>
+                  <option>51 to 75</option>
+                  <option>76 to 100</option>
+                  <option>More than 100</option>
+                </select>
+              </div>
+            </div>
+            <p class="ask-day" id="ev-day" role="status" hidden></p>
+            <fieldset class="ask-q">
+              <legend>Which spaces would you use? <span class="ask-note">(pick any)</span></legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="Spaces" value="Sanctuary"><span>Sanctuary</span></label>
+                <label class="chip"><input type="checkbox" name="Spaces" value="Dining area"><span>Dining area</span></label>
+                <label class="chip"><input type="checkbox" name="Spaces" value="Kitchen"><span>Kitchen</span></label>
+              </div>
+            </fieldset>
+            <div class="form-group">
+              <label for="ev-name">Name</label>
+              <input type="text" id="ev-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="ask-row">
+              <div class="form-group">
+                <label for="ev-email">Email</label>
+                <input type="email" id="ev-email" name="email" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <label for="ev-phone">Phone <span class="ask-note">(optional)</span></label>
+                <input type="tel" id="ev-phone" name="phone" autocomplete="tel">
+              </div>
             </div>
             <div class="form-group">
-              <label for="ev-email">Email <span style="color:var(--accent)">*</span></label>
-              <input type="email" id="ev-email" name="email" required>
+              <label for="ev-message">Anything else we should know? <span class="ask-note">(optional)</span></label>
+              <textarea id="ev-message" name="Message" rows="4"></textarea>
             </div>
+            <button type="submit" class="btn btn-primary">Ask about my date</button>
+            <p class="ask-fine">Rather talk it through? Call <a href="tel:3036744130">303-674-4130</a>.</p>
+          </form>
+          <div class="ask-thanks" role="status" tabindex="-1" hidden>
+            <h3>Thank you<span data-first-name></span>.</h3>
+            <p data-thanks-text></p>
           </div>
-          <div class="form-group">
-            <label for="ev-subject">Subject</label>
-            <input type="text" id="ev-subject" name="Topic" placeholder="Events Inquiry">
-          </div>
-          <div class="form-group">
-            <label for="ev-message">Message <span style="color:var(--accent)">*</span></label>
-            <textarea id="ev-message" name="Message" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Send Inquiry</button>
-          <div class="form-success">Thank you for contacting us about hosting your event at Church of the Cross! A member of our staff will be in touch.</div>
-        </form>
+        </div>
       </div>
     </section>
   </main>
@@ -229,6 +286,6 @@
     <div class="footer-copyright"><p>© 2021–<span data-current-year>2026</span> Church of the Cross</p></div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261218b"></script>
 </body>
 </html>
