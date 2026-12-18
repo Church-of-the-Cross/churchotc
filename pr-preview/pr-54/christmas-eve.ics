@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Church of the Cross//Christmas Eve 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-eve-2026@churchotc.com
+DTSTAMP:20261217T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T000000Z
+SUMMARY:Christmas Eve Candlelight & Communion Service
+LOCATION:Church of the Cross\, 28253 Meadow Drive\, Evergreen\, CO 80439
+DESCRIPTION:Church of the Cross\, Evergreen. 303-674-4130. https://www.churchotc.com/christmas
+URL:https://www.churchotc.com/christmas
+END:VEVENT
+END:VCALENDAR
