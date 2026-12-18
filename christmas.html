@@ -271,6 +271,8 @@
       color: #5c1620;
       font-size: 0.93rem;
     }
+    .xmas-error a[href^="tel"] { color: inherit; font-weight: 700; text-decoration: underline; }
+    .xmas-email-fallback { margin-top: 12px; }
     .xmas-hp { position: absolute; left: -9999px; }
     .xmas-thanks:focus { outline: none; }
     .xmas-thanks h2 { margin-bottom: 0.75rem; }
@@ -407,13 +409,15 @@
             <h2 data-after-text="We'd love to meet you">Will we see you there?</h2>
             <p class="xmas-card-intro">It takes less than a minute. Only your name and email are required.</p>
 
-            <form id="christmas-form" class="xmas-form" action="https://formsubmit.co/office@churchotc.com" method="POST">
-              <input type="hidden" name="_subject" value="Christmas Eve reply from the website">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_next" value="https://www.churchotc.com/christmas?sent=1">
+            <form id="christmas-form" class="xmas-form" action="https://api.web3forms.com/submit" method="POST">
+              <!-- Web3Forms access key for office@churchotc.com. It is meant to be
+                   public. Leave it empty and replies go to the "Email my reply" option. -->
+              <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
+              <input type="hidden" name="subject" value="Christmas Eve reply from the website">
+              <input type="hidden" name="from_name" value="Church of the Cross website">
+              <input type="hidden" name="redirect" value="https://www.churchotc.com/christmas?sent=1">
               <input type="hidden" name="Found this page by" value="Website">
-              <input type="text" name="_honey" class="xmas-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="checkbox" name="botcheck" class="xmas-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
               <fieldset class="xmas-q" data-christmas-only>
                 <legend>Are you planning to come Christmas Eve?</legend>
@@ -480,7 +484,10 @@
               </div>
 
               <button type="submit" class="btn btn-primary xmas-submit">Send my reply</button>
-              <p class="xmas-error" role="alert" hidden>Your reply didn't go through. Check your connection and try again, or call the church office at <a href="tel:3036744130">303-674-4130</a>.</p>
+              <div class="xmas-error" role="alert" hidden>
+                <p>Your reply didn't go through. Tap below to email the same answers to the church office instead, or call <a href="tel:3036744130">303-674-4130</a>.</p>
+                <a href="mailto:office@churchotc.com" class="btn btn-primary xmas-email-fallback" data-email-fallback>Email my reply</a>
+              </div>
               <p class="xmas-fine">Your reply goes straight to the church office.</p>
             </form>
           </div>
