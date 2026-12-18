@@ -8,15 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261218b">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <style>
     /* Page-specific */
-    .home-form-section {
-      padding: clamp(60px, 8vw, 110px) var(--gutter);
-      max-width: 780px;
-      margin: 0 auto;
-    }
     .merch-section {
       background: var(--bg-alt);
       padding: clamp(60px, 8vw, 110px) var(--gutter);
@@ -206,43 +201,64 @@
     </section>
 
     <!-- Share a Story Form -->
-    <section class="story-section">
-    <div class="home-form-section">
-      <div class="section-header text-center">
-        <span class="overline">Community</span>
-        <h2>Share Your Story</h2>
-        <p>We'd love to hear how God is at work in your life. Stories of faith inspire and encourage the whole community.</p>
-      </div>
-      <div class="story-form-panel">
-      <form data-form="story" action="https://api.web3forms.com/submit" method="POST">
-        <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
-        <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
-        <input type="hidden" name="subject" value="Story from the website">
-        <input type="hidden" name="from_name" value="Church of the Cross website">
-        <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="story-name">Name <span style="color:var(--accent)">*</span></label>
-            <input type="text" id="story-name" name="name" required>
+    <section class="ask ask--story section--full" id="share-your-story">
+      <div class="ask-inner">
+        <div class="ask-side">
+          <span class="overline">Share Your Story</span>
+          <h2>Your story could be what someone else needs to hear.</h2>
+          <p>We'd love to hear how God is at work in your life. A few sentences is plenty, and you decide whether we share it.</p>
+          <div class="ask-photo"><img src="images/cross-flowers.webp" alt="A wooden cross covered in fresh flowers" loading="lazy"></div>
+        </div>
+        <div class="ask-card">
+          <form data-form="story" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
+            <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
+            <input type="hidden" name="subject" value="Story from the website">
+            <input type="hidden" name="from_name" value="Church of the Cross website">
+            <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <fieldset class="ask-q">
+              <legend>What's your story about?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="About" value="How I came to faith" data-ask="What was going on in your life, and what changed?"><span>How I came to faith</span></label>
+                <label class="chip"><input type="radio" name="About" value="An answered prayer" data-ask="What were you praying for, and how was it answered?"><span>An answered prayer</span></label>
+                <label class="chip"><input type="radio" name="About" value="A hard season" data-ask="What were you facing, and what helped you through it?"><span>A hard season</span></label>
+                <label class="chip"><input type="radio" name="About" value="Life at this church" data-ask="What has being part of this church meant to you?"><span>Life at this church</span></label>
+                <label class="chip"><input type="radio" name="About" value="Something else" data-ask="Start wherever you like."><span>Something else</span></label>
+              </div>
+            </fieldset>
+            <div class="form-group">
+              <label for="story-text">Your story</label>
+              <p class="ask-hint" id="story-hint" data-prompt aria-live="polite">Start wherever you like. What happened, and what changed?</p>
+              <textarea id="story-text" name="Story" rows="7" aria-describedby="story-hint" required></textarea>
+            </div>
+            <fieldset class="ask-q">
+              <legend>May we share it with others?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="OK to share" value="Ask me first" checked><span>Ask me first</span></label>
+                <label class="chip"><input type="radio" name="OK to share" value="Yes, with my name"><span>Yes, with my name</span></label>
+                <label class="chip"><input type="radio" name="OK to share" value="Yes, without my name"><span>Yes, without my name</span></label>
+                <label class="chip"><input type="radio" name="OK to share" value="No, keep it private"><span>No, keep it private</span></label>
+              </div>
+            </fieldset>
+            <div class="ask-row">
+              <div class="form-group">
+                <label for="story-name">Name</label>
+                <input type="text" id="story-name" name="name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="story-email">Email</label>
+                <input type="email" id="story-email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Share my story</button>
+            <p class="ask-fine">Your story goes to the church office.</p>
+          </form>
+          <div class="ask-thanks" role="status" tabindex="-1" hidden>
+            <h3>Thank you<span data-first-name></span>.</h3>
+            <p data-thanks-text></p>
           </div>
-          <div class="form-group">
-            <label for="story-email">Email <span style="color:var(--accent)">*</span></label>
-            <input type="email" id="story-email" name="email" required>
-          </div>
         </div>
-        <div class="form-group">
-          <label for="story-subject">Subject <span style="color:var(--accent)">*</span></label>
-          <input type="text" id="story-subject" name="Topic" required>
-        </div>
-        <div class="form-group">
-          <label for="story-text">Your Story <span style="color:var(--accent)">*</span></label>
-          <textarea id="story-text" name="Story" required style="min-height:200px;"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Share</button>
-        <div class="form-success">Thank you for sharing your story! We'll be in touch soon.</div>
-      </form>
       </div>
-    </div>
     </section>
 
     <!-- Merch Section -->
@@ -332,6 +348,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261218b"></script>
 </body>
 </html>
