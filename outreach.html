@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261218b">
   <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
 <body>
@@ -91,41 +91,69 @@
     </section>
 
     <!-- Prayer Request Section -->
-    <section class="section--alt section--full">
-      <div class="section" style="padding-top:0; padding-bottom:0;">
-        <div class="two-col">
-          <div>
-            <span class="overline">Prayer</span>
-            <h2>Submit a Prayer Request</h2>
-            <p>We believe in the power of prayer. Our congregation prays regularly for the needs of our community — both those within our church family and those beyond it.</p>
-            <p>Share your prayer request below and our team will lift you up in prayer. All requests are held in confidence.</p>
-          </div>
-          <div>
-            <form data-form="prayer" action="https://api.web3forms.com/submit" method="POST">
-              <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
-              <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
-              <input type="hidden" name="subject" value="Prayer request from the website">
-              <input type="hidden" name="from_name" value="Church of the Cross website">
-              <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <section class="ask section--alt section--full" id="prayer-request">
+      <div class="ask-inner">
+        <div class="ask-side">
+          <span class="overline">Prayer Requests</span>
+          <h2>How can we pray for you?</h2>
+          <p>Our congregation prays regularly for our community, both those within our church family and those beyond it. Tell us what's on your heart and our team will lift you up in prayer.</p>
+          <p>All requests are held in confidence. We'll only share yours with the congregation if you tell us to.</p>
+          <div class="ask-photo"><img src="images/prayer-room.webp" alt="The prayer room at Church of the Cross" loading="lazy"></div>
+        </div>
+        <div class="ask-card">
+          <form data-form="prayer" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
+            <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
+            <input type="hidden" name="subject" value="Prayer request from the website">
+            <input type="hidden" name="from_name" value="Church of the Cross website">
+            <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <fieldset class="ask-q">
+              <legend>Who is this prayer for?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="Prayer is for" value="Me"><span>Me</span></label>
+                <label class="chip"><input type="radio" name="Prayer is for" value="My family"><span>My family</span></label>
+                <label class="chip"><input type="radio" name="Prayer is for" value="A friend"><span>A friend</span></label>
+                <label class="chip"><input type="radio" name="Prayer is for" value="Our community"><span>Our community</span></label>
+              </div>
+            </fieldset>
+            <div class="form-group">
+              <label for="pr-request">What would you like us to pray about?</label>
+              <textarea id="pr-request" name="Prayer request" rows="6" aria-describedby="pr-hint" required></textarea>
+              <p class="ask-hint ask-hint--below" id="pr-hint">Share as much or as little as you like.</p>
+            </div>
+            <fieldset class="ask-q">
+              <legend>Who may we share it with?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="Sharing" value="Keep it confidential" checked><span>Keep it confidential</span></label>
+                <label class="chip"><input type="radio" name="Sharing" value="OK to share with the congregation"><span>OK to share with the congregation</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="ask-q">
+              <legend>Would you like to hear from us?</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="Please contact me" value="Yes"><span>Yes, please contact me</span></label>
+              </div>
+            </fieldset>
+            <div class="ask-row">
               <div class="form-group">
-                <label for="pr-name">Name <span style="color:var(--accent)">*</span></label>
-                <input type="text" id="pr-name" name="name" required>
+                <label for="pr-name">Name <span class="ask-note" data-optional>(optional)</span></label>
+                <input type="text" id="pr-name" name="name" autocomplete="name">
               </div>
               <div class="form-group">
-                <label for="pr-email">Email <span style="color:var(--accent)">*</span></label>
-                <input type="email" id="pr-email" name="email" required>
+                <label for="pr-email">Email <span class="ask-note" data-optional>(optional)</span></label>
+                <input type="email" id="pr-email" name="email" autocomplete="email">
               </div>
-              <div class="form-group">
-                <label for="pr-subject">Subject</label>
-                <input type="text" id="pr-subject" name="Topic" placeholder="Prayer Request">
-              </div>
-              <div class="form-group">
-                <label for="pr-request">Your Request <span style="color:var(--accent)">*</span></label>
-                <textarea id="pr-request" name="Prayer request" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Submit Prayer Request</button>
-              <div class="form-success">Thank you for sharing. Our congregation will be praying for you.</div>
-            </form>
+            </div>
+            <div class="form-group" data-if-contact hidden>
+              <label for="pr-phone">Phone <span class="ask-note">(if you'd rather we call)</span></label>
+              <input type="tel" id="pr-phone" name="phone" autocomplete="tel">
+            </div>
+            <button type="submit" class="btn btn-primary">Send my prayer request</button>
+            <p class="ask-fine">Prefer to talk? Call the church office at <a href="tel:3036744130">303-674-4130</a>.</p>
+          </form>
+          <div class="ask-thanks" role="status" tabindex="-1" hidden>
+            <h3>Thank you for trusting us with this<span data-first-name></span>.</h3>
+            <p data-thanks-text></p>
           </div>
         </div>
       </div>
@@ -162,6 +190,6 @@
     <div class="footer-copyright"><p>© 2021–<span data-current-year>2026</span> Church of the Cross</p></div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261218b"></script>
 </body>
 </html>

@@ -75,33 +75,48 @@
   var ENDPOINT = 'https://api.web3forms.com/submit';
   // Sent to Web3Forms but left out of the "Email it instead" message
   var INTERNAL = { access_key: 1, subject: 1, from_name: 1 };
-  var LABELS = { name: 'Name', email: 'Email' };
+  // Contact details come first in the email, then the answers
+  var FIRST = ['name', 'email', 'phone'];
+  var LABELS = { name: 'Name', email: 'Email', phone: 'Phone' };
   // Some email apps ignore links much longer than this
   var MAX_LINK = 1900;
 
+  // What each form does beyond sending. "prepare" tidies the answers before
+  // they go out, and "thanks" returns the message shown afterwards.
+  var EXTRAS = { story: storyForm, events: eventsForm, prayer: prayerForm };
+
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var button = form.querySelector('button[type="submit"]');
-    var successEl = form.querySelector('.form-success');
+    var card = form.parentNode;
+    var thanksEl = card.querySelector('.ask-thanks');
+    if (!thanksEl) return; // without this box the form still sends, the plain way
     var errorEl = addErrorBox(form);
     var fallbackLink = errorEl.querySelector('[data-email-fallback]');
+    var extras = EXTRAS[form.getAttribute('data-form')](form);
 
     /* The browser checks the required fields before this runs */
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       errorEl.hidden = true;
 
-      // A ticked hidden checkbox means a spam bot: pretend it worked
-      if (form.elements.botcheck && form.elements.botcheck.checked) {
-        showSuccess();
-        return;
-      }
-
-      var data = {};
+      var answers = {};
       new FormData(form).forEach(function (value, key) {
         value = String(value).trim();
-        if (value && key !== 'botcheck') data[key] = value;
+        if (!value || key === 'botcheck') return;
+        answers[key] = answers[key] ? answers[key] + ', ' + value : value;
       });
-      if (data.name) data.subject = (data.subject || 'Website form') + ': ' + data.name;
+      var data = {};
+      FIRST.concat(Object.keys(answers)).forEach(function (key) {
+        if (answers[key]) data[key] = answers[key];
+      });
+      if (data.name) data.subject += ': ' + data.name;
+      extras.prepare(data);
+
+      // A ticked hidden checkbox means a spam bot: pretend it worked
+      if (form.elements.botcheck.checked) {
+        showThanks(data);
+        return;
+      }
 
       if (!data.access_key) {
         showFallback(data, new Error('No Web3Forms access key in this form'));
@@ -137,7 +152,7 @@
         })
         .then(function () {
           stopTimers();
-          showSuccess();
+          showThanks(data);
         })
         .catch(function (err) {
           stopTimers();
@@ -145,14 +160,14 @@
         });
     });
 
-    function showSuccess() {
-      Array.from(form.elements).forEach(function (el) { el.disabled = true; });
-      form.classList.add('is-sent');
-      button.textContent = 'Sent';
-      if (successEl) {
-        successEl.style.display = 'block';
-        successEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+    function showThanks(data) {
+      var first = (data.name || '').split(/\s+/)[0];
+      thanksEl.querySelector('[data-first-name]').textContent = first ? ', ' + first : '';
+      thanksEl.querySelector('[data-thanks-text]').textContent = extras.thanks(data);
+      form.hidden = true;
+      thanksEl.hidden = false;
+      thanksEl.focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'nearest' });
     }
 
     // Offer the same answers as a ready-to-send email
@@ -162,9 +177,88 @@
       button.textContent = 'Try again';
       fallbackLink.href = mailtoFor(data);
       errorEl.hidden = false;
-      errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      errorEl.scrollIntoView({ block: 'nearest' });
     }
   });
+
+  /* Share Your Story: the prompt over the text box follows the topic */
+  function storyForm(form) {
+    var hint = form.querySelector('[data-prompt]');
+    form.querySelectorAll('input[data-ask]').forEach(function (radio) {
+      radio.addEventListener('change', function () { hint.textContent = radio.getAttribute('data-ask'); });
+    });
+    return {
+      prepare: function () {},
+      thanks: function (data) {
+        return data['OK to share'] === 'Ask me first'
+          ? 'We\'re grateful you told us. We\'ll check with you before we share it.'
+          : 'We\'re grateful you told us.';
+      }
+    };
+  }
+
+  /* Events: point out when the date doesn't match the hours table above */
+  function eventsForm(form) {
+    var date = form.elements.Date;
+    var note = form.querySelector('.ask-day');
+    var now = new Date();
+    date.min = [now.getFullYear(), two(now.getMonth() + 1), two(now.getDate())].join('-');
+
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function picked() {
+      var p = /^(\d{4})-(\d\d)-(\d\d)$/.exec(date.value);
+      return p ? new Date(+p[1], p[2] - 1, +p[3]) : null;
+    }
+    function checkDay() {
+      var day = picked() ? picked().getDay() : -1; // 0 is Sunday
+      var type = form.elements['Type of event'].value;
+      var text = '';
+      if (type === 'Meeting or small gathering') {
+        if (day >= 1 && day <= 5) text = 'Weekday meetings are in the evening, after 6:00 PM.';
+      } else if (type && type !== 'Something else' && day >= 1 && day <= 4) {
+        text = 'We host events like this Friday through Sunday. If your date can move, send this and we\'ll find one that works.';
+      }
+      note.textContent = text;
+      note.hidden = !text;
+    }
+    form.addEventListener('change', checkDay);
+
+    return {
+      prepare: function (data) {
+        if (data['Type of event']) data.subject += ' (' + data['Type of event'] + ')';
+        if (picked()) {
+          data.Date = picked().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+      },
+      thanks: function () {
+        return 'We have the details of your event. A member of our staff will be in touch about availability.';
+      }
+    };
+  }
+
+  /* Prayer: name and email are only needed if they want to hear back */
+  function prayerForm(form) {
+    var contact = form.elements['Please contact me'];
+    var phone = form.querySelector('[data-if-contact]');
+    function update() {
+      phone.hidden = form.elements.phone.disabled = !contact.checked;
+      form.elements.name.required = form.elements.email.required = contact.checked;
+      form.querySelectorAll('[data-optional]').forEach(function (el) { el.hidden = contact.checked; });
+    }
+    contact.addEventListener('change', update);
+    update();
+
+    var WHO = { 'My family': 'your family', 'A friend': 'your friend', 'Our community': 'our community' };
+    return {
+      prepare: function (data) {
+        if (data.Sharing !== 'OK to share with the congregation') data.subject = 'Confidential: ' + data.subject;
+      },
+      thanks: function (data) {
+        return 'We\'ll be praying for ' + (WHO[data['Prayer is for']] || 'you') + '.' +
+          (contact.checked ? ' Someone from the church will be in touch.' : '');
+      }
+    };
+  }
 
   function addErrorBox(form) {
     var box = document.createElement('div');
