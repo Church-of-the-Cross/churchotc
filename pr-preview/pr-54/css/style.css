@@ -340,6 +340,17 @@ h4 { font-size: 1.1rem; }
   min-height: clamp(520px, 78vh, 820px);
   padding: clamp(72px, 7vw, 112px) 0;
 }
+/* Tint over the video. Strong enough behind the text that it stays readable
+   even on a pure white frame, and lighter toward the corners so the footage
+   still shows. */
+.hero--home::before {
+  z-index: 1;
+  background: radial-gradient(ellipse farthest-corner at center,
+    rgba(18, 27, 38, 0.64) 58%, rgba(18, 27, 38, 0.34) 100%);
+}
+.hero--home .hero-content { z-index: 2; }
+.hero--home .hero-content > .overline { color: #fbf0d5; }
+.hero--home .hero-content > p { opacity: 1; }
 .hero--home .hero-content {
   text-align: center;
   display: flex;
@@ -362,7 +373,7 @@ h4 { font-size: 1.1rem; }
 /* Service times panel (home hero) */
 .service-times {
   margin-top: 1.75rem;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0,0,0,0.45);
   border: 1px solid rgba(200,169,110,0.5);
   border-radius: 8px;
   padding: 1.25rem 2rem;
@@ -849,6 +860,10 @@ h4 { font-size: 1.1rem; }
   .site-logo img { height: 52px; }
 }
 
+/* The text runs edge to edge here, so the tint has to as well */
+@media (max-width: 1365px) {
+  .hero--home::before { background: rgba(18, 27, 38, 0.64); }
+}
 @media (max-width: 600px) {
   .hero--home .hero-content h1 { white-space: normal; text-wrap: balance; }
 }
