@@ -63,7 +63,7 @@
 
 /* ----------------------------------------
    FORM HANDLING
-   Sends the Share Your Story, Events and Prayer Request forms to
+   Sends the Say Hello (home), Events and Prayer Request forms to
    office@churchotc.com through Web3Forms (web3forms.com). The access key
    is in each form's hidden "access_key" field; it is safe to publish.
    With no key, or if a send fails, visitors get an "Email it instead"
@@ -83,7 +83,7 @@
 
   // What each form does beyond sending. "prepare" tidies the answers before
   // they go out, and "thanks" returns the message shown afterwards.
-  var EXTRAS = { story: storyForm, events: eventsForm, prayer: prayerForm };
+  var EXTRAS = { hello: helloForm, events: eventsForm, prayer: prayerForm };
 
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var button = form.querySelector('button[type="submit"]');
@@ -181,18 +181,21 @@
     }
   });
 
-  /* Share Your Story: the prompt over the text box follows the topic */
-  function storyForm(form) {
+  /* Say Hello: the prompt over the text box follows the topic */
+  function helloForm(form) {
     var hint = form.querySelector('[data-prompt]');
     form.querySelectorAll('input[data-ask]').forEach(function (radio) {
       radio.addEventListener('change', function () { hint.textContent = radio.getAttribute('data-ask'); });
     });
     return {
-      prepare: function () {},
+      prepare: function (data) {
+        if (data.About) data.subject += ' (' + data.About + ')';
+        if (data.About === 'Prayer') data.subject = 'Confidential: ' + data.subject;
+      },
       thanks: function (data) {
-        return data['OK to share'] === 'Ask me first'
-          ? 'We\'re grateful you told us. We\'ll check with you before we share it.'
-          : 'We\'re grateful you told us.';
+        return data.About === 'Prayer'
+          ? 'We\'ll be praying for you, and the church office will get back to you.'
+          : 'We have your message, and the church office will get back to you.';
       }
     };
   }
