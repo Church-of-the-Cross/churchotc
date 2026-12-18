@@ -333,22 +333,47 @@ h4 { font-size: 1.1rem; }
 .hero-content .tagline { font-size: 1.3rem; font-style: italic; margin-bottom: 0.5rem; opacity: 0.9; }
 .hero-content .sub-tagline { font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
 
-/* Tall home hero */
+/* Tall home hero: grows with its content, so the padding always holds
+   and nothing is cut off on short or narrow screens */
 .hero--home {
-  height: clamp(520px, 78vh, 820px);
+  height: auto;
+  min-height: clamp(520px, 78vh, 820px);
+  padding: clamp(72px, 7vw, 112px) 0;
 }
+/* Tint over the video. Strong enough behind the text that it stays readable
+   even on a pure white frame, and lighter toward the corners so the footage
+   still shows. */
+.hero--home::before {
+  z-index: 1;
+  background: radial-gradient(ellipse farthest-corner at center,
+    rgba(18, 27, 38, 0.64) 58%, rgba(18, 27, 38, 0.34) 100%);
+}
+.hero--home .hero-content { z-index: 2; }
+.hero--home .hero-content > .overline { color: #fbf0d5; }
+.hero--home .hero-content > p { opacity: 1; }
 .hero--home .hero-content {
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.hero--home .hero-content h1 { white-space: nowrap; }
+.hero--home .hero-content h1 {
+  max-width: none;
+  margin-bottom: 1.25rem;
+  white-space: nowrap;
+}
+.hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
 
 /* Service times panel (home hero) */
 .service-times {
   margin-top: 1.75rem;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0,0,0,0.45);
   border: 1px solid rgba(200,169,110,0.5);
   border-radius: 8px;
   padding: 1.25rem 2rem;
@@ -380,6 +405,17 @@ h4 { font-size: 1.1rem; }
   transform: translate(-50%, -50%);
   pointer-events: none;
   border: 0;
+}
+/* Size the video from the banner itself, so it fills any height at 16:9.
+   The extra 4px hides rounding gaps at the edges. */
+@supports (width: 1cqh) {
+  .hero-video-bg { container-type: size; }
+  .hero-video-bg iframe {
+    width: calc(max(100cqw, 177.78cqh) + 4px);
+    height: calc(max(100cqh, 56.25cqw) + 4px);
+    min-width: 0;
+    min-height: 0;
+  }
 }
 
 /* Christmas Eve announcement (home) */
@@ -823,7 +859,14 @@ h4 { font-size: 1.1rem; }
 @media (max-width: 480px) {
   .merch-grid { grid-template-columns: 1fr; }
   .site-logo img { height: 52px; }
-  .hero--home { height: 70vh; }
+}
+
+/* The text runs edge to edge here, so the tint has to as well */
+@media (max-width: 1365px) {
+  .hero--home::before { background: rgba(18, 27, 38, 0.64); }
+}
+@media (max-width: 600px) {
+  .hero--home .hero-content h1 { white-space: normal; text-wrap: balance; }
 }
 
 /* ----------------------------------------
