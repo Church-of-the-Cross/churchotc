@@ -19,7 +19,6 @@
 
 - [Home](https://www.churchotc.com/): Overview, service times and a contact form
 - [About](https://www.churchotc.com/about): Beliefs, history and vision
-- [Weekly Happenings](https://www.churchotc.com/weekly-happenings): News and schedule for the church family
 
 ## Ministries
 
