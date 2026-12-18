@@ -670,6 +670,21 @@ h4 { font-size: 1.1rem; }
   margin-top: 16px;
   font-size: 0.95rem;
 }
+.form-error {
+  padding: 20px 24px;
+  background: #fbeaea;
+  border: 1px solid #e0b4b8;
+  color: #5c1620;
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+.form-error p { margin-bottom: 14px; }
+.form-error a[href^="tel"] { color: inherit; font-weight: 700; text-decoration: underline; }
+form.is-sent { pointer-events: none; }
+form.is-sent > :not(.form-success) { opacity: 0.4; }
+form button[type="submit"]:disabled { cursor: progress; }
+/* Off-screen checkbox that only spam bots tick */
+.form-trap { position: absolute; left: -9999px; }
 
 /* ----------------------------------------
    WORSHIP LIST
