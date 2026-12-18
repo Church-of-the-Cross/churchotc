@@ -333,9 +333,12 @@ h4 { font-size: 1.1rem; }
 .hero-content .tagline { font-size: 1.3rem; font-style: italic; margin-bottom: 0.5rem; opacity: 0.9; }
 .hero-content .sub-tagline { font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
 
-/* Tall home hero */
+/* Tall home hero: grows with its content, so the padding always holds
+   and nothing is cut off on short or narrow screens */
 .hero--home {
-  height: clamp(520px, 78vh, 820px);
+  height: auto;
+  min-height: clamp(520px, 78vh, 820px);
+  padding: clamp(72px, 7vw, 112px) 0;
 }
 .hero--home .hero-content {
   text-align: center;
@@ -343,7 +346,18 @@ h4 { font-size: 1.1rem; }
   flex-direction: column;
   align-items: center;
 }
-.hero--home .hero-content h1 { white-space: nowrap; }
+.hero--home .hero-content h1 {
+  max-width: none;
+  margin-bottom: 1.25rem;
+  white-space: nowrap;
+}
+.hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
 
 /* Service times panel (home hero) */
 .service-times {
@@ -380,6 +394,16 @@ h4 { font-size: 1.1rem; }
   transform: translate(-50%, -50%);
   pointer-events: none;
   border: 0;
+}
+/* Size the video from the banner itself, so it fills any height at 16:9 */
+@supports (width: 1cqh) {
+  .hero-video-bg { container-type: size; }
+  .hero-video-bg iframe {
+    width: max(100cqw, 177.78cqh);
+    height: max(100cqh, 56.25cqw);
+    min-width: 0;
+    min-height: 0;
+  }
 }
 
 /* Christmas Eve announcement (home) */
@@ -823,7 +847,10 @@ h4 { font-size: 1.1rem; }
 @media (max-width: 480px) {
   .merch-grid { grid-template-columns: 1fr; }
   .site-logo img { height: 52px; }
-  .hero--home { height: 70vh; }
+}
+
+@media (max-width: 600px) {
+  .hero--home .hero-content h1 { white-space: normal; text-wrap: balance; }
 }
 
 /* ----------------------------------------
