@@ -175,7 +175,12 @@
           <span class="overline">Get in Touch</span>
           <h2>Tell Us About Your Event</h2>
         </div>
-        <form data-form="events" action="#">
+        <form data-form="events" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Sends to office@churchotc.com through Web3Forms. The access key is meant to be public. -->
+          <input type="hidden" name="access_key" value="8cb1ff44-3ef0-463f-8804-411a0f01c08e">
+          <input type="hidden" name="subject" value="Event inquiry from the website">
+          <input type="hidden" name="from_name" value="Church of the Cross website">
+          <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="grid-2">
             <div class="form-group">
               <label for="ev-name">Name <span style="color:var(--accent)">*</span></label>
@@ -188,11 +193,11 @@
           </div>
           <div class="form-group">
             <label for="ev-subject">Subject</label>
-            <input type="text" id="ev-subject" name="subject" placeholder="Events Inquiry">
+            <input type="text" id="ev-subject" name="Topic" placeholder="Events Inquiry">
           </div>
           <div class="form-group">
             <label for="ev-message">Message <span style="color:var(--accent)">*</span></label>
-            <textarea id="ev-message" name="message" required></textarea>
+            <textarea id="ev-message" name="Message" required></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Send Inquiry</button>
           <div class="form-success">Thank you for contacting us about hosting your event at Church of the Cross! A member of our staff will be in touch.</div>
