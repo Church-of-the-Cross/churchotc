@@ -1,0 +1,31 @@
+name: Remove Christmas content (December 26, 2026)
+
+# Midnight in Evergreen is 07:00 UTC in winter. GitHub can start scheduled
+# jobs late or skip one, so there are several tries. Extra runs do nothing.
+# The pages hide their Christmas content at midnight on their own (see
+# CHRISTMAS TAKE-DOWN in js/main.js), so a late start is not visible.
+# Running this by hand before that date is only a rehearsal.
+on:
+  schedule:
+    - cron: '0 7 26 12 *'
+    - cron: '12 7 26 12 *'
+    - cron: '37 7 26 12 *'
+    - cron: '23 9 26 12 *'
+    - cron: '23 15 26 12 *'
+    - cron: '23 15 27 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: remove-christmas
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Remove Christmas content
+        run: node .github/remove-christmas.mjs
