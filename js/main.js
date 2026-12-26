@@ -68,7 +68,6 @@
    is in each form's hidden "access_key" field; it is safe to publish.
    With no key, or if a send fails, visitors get an "Email it instead"
    button with their answers filled in, so nothing they wrote is lost.
-   The Christmas Eve form has its own script, js/christmas.js.
    ---------------------------------------- */
 (function () {
   var OFFICE_EMAIL = 'office@churchotc.com';
@@ -297,32 +296,6 @@
     return start + encodeURIComponent(chars.join('') + note);
   }
 }());
-
-/* ----------------------------------------
-   CHRISTMAS TAKE-DOWN
-   Hides the Christmas bar and home page section at midnight starting
-   December 26, 2026 in Evergreen, even on a page that is left open, and
-   sends /christmas visitors to the home page. A scheduled job then deletes
-   it all, this block included (.github/workflows/remove-christmas.yml).
-   ---------------------------------------- */
-(function () {
-  var wait = Date.parse('2026-12-26T00:00:00-07:00') - Date.now();
-
-  function hide() {
-    document.querySelectorAll('.christmas-eve-banner, .christmas-eve-section').forEach(function (el) {
-      el.parentNode.removeChild(el);
-    });
-  }
-
-  if (wait > 0) {
-    // setTimeout can only wait about 24 days
-    if (wait < 2147483647) setTimeout(hide, wait);
-    return;
-  }
-  hide();
-  if (document.getElementById('christmas-form')) window.location.replace('./');
-}());
-/* END CHRISTMAS TAKE-DOWN */
 
 /* ----------------------------------------
    FOOTER YEAR
